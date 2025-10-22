@@ -76,4 +76,17 @@ public class Main {
         cad.append(cad1);
         opciones();
     }
+    public static void caso2 () {
+        Scanner sc = new Scanner(System.in);
+        if (cad.toString().isEmpty()) {
+            System.out.println("No hay nada en la cadena");
+            caso1();
+        }
+        System.out.println(cad);
+        System.out.println("Dime el caracter que quieres visualizar");
+        int caracter = sc.nextInt();
+        char mostrar = cad.charAt(caracter);
+        System.out.println(mostrar);
+        opciones();
+    }
 }
