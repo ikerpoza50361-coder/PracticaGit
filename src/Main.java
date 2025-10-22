@@ -64,4 +64,16 @@ public class Main {
             opciones();
         }
     }
+    public static void caso1 () {
+        Scanner sc = new Scanner(System.in);
+        cad.delete(0, cad.length());
+        System.out.println("Dime la cadena de caracteres");
+        String cad1 = sc.nextLine();
+        if (cad1.isEmpty()) {
+            System.out.println("No has introducido nada, vuelve a probar");
+            caso1();
+        }
+        cad.append(cad1);
+        opciones();
+    }
 }
