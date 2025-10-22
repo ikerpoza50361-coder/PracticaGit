@@ -89,4 +89,9 @@ public class Main {
         System.out.println(mostrar);
         opciones();
     }
+    public static void caso3 () {
+        int numero = Integer.parseInt(cad.toString());
+        System.out.println(numero);
+        opciones();
+    }
 }
