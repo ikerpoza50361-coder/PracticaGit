@@ -1,3 +1,6 @@
+import java.time.format.DateTimeParseException;
+import java.util.Scanner;
+
 //TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
 // click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
 public class Main {
@@ -5,5 +8,60 @@ public class Main {
     public static void main(String[] args) {
         opciones();
 
+    }
+    public static void opciones () {
+        Scanner sc = new Scanner(System.in);
+        try {
+            System.out.println("""
+                                        ---Menu de Opciones---
+                a) Solicitar una cadena de caracteres.
+                b) Visualizar el caracter de la posicion x de una cadena de caracteres.
+                c) Convertir la cadena de caracteres en un numero entero.
+                d) Convertir la cadena de caracteres en una fecha.
+                e) Finalizar
+                """);
+            System.out.println("Dime la opcion que quieres:");
+            String respuesta = sc.nextLine();
+            if (respuesta.length() > 1) {
+                System.out.println("Opcion incorrecta, vuelve a probar:");
+                opciones();
+            }
+            respuesta = respuesta.toLowerCase();
+            char opcion = respuesta.charAt(0);
+            switch (opcion) {
+                case 'a':
+                    caso1();
+                    break;
+                case 'b':
+                    caso2();
+                    break;
+                case 'c':
+                    caso3();
+                    break;
+                case 'd':
+                    caso4();
+                    break;
+                case 'e':
+                    System.out.println("Se finalizo el programa");
+                    System.exit(0);
+                    break;
+                default:
+                    System.out.println("Opcion incorrecta, vuelve a probar");
+                    opciones();
+                    break;
+            }
+        }
+        catch (DateTimeParseException e) {
+            System.out.println("La cadena no es una fecha");
+            caso1();
+        }
+        catch (NumberFormatException e) {
+            System.out.println("El numero no es un numero entero");
+            caso1();
+        }
+        catch (StringIndexOutOfBoundsException e) {
+            System.out.println("No has introducido nada, vuelve a probar\n");
+            opciones();
+        }
     }
 }
