@@ -1,3 +1,5 @@
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
 import java.time.format.DateTimeParseException;
 import java.util.Scanner;
 
@@ -92,6 +94,12 @@ public class Main {
     public static void caso3 () {
         int numero = Integer.parseInt(cad.toString());
         System.out.println(numero);
+        opciones();
+    }
+    public static void caso4 () {
+        DateTimeFormatter dtf = DateTimeFormatter.ofPattern("dd/MM/yyyy");
+        LocalDate fecha = LocalDate.parse(cad.toString(),dtf);
+        System.out.println(fecha);
         opciones();
     }
 }
